@@ -1,45 +1,110 @@
-# 内置硬盘 EFI 启用的依赖
+# 原盘组件校验值
 
-哈希取自内置硬盘 EFI 上的实际文件。驱动有可执行文件时校验该文件，否则校验 Info.plist。
+路径相对于 EFI/OC。kext 有主程序时校验主程序，仅含配置时校验 Info.plist。「启用」取自 Kernel/Add。
 
-| 文件 | 版本 | SHA-256 |
-|---|---|---|
-| Kexts/Lilu.kext | 1.7.3 | 6bc64e6d9e1b4dd1f7c6477365d0b7f14734aa00be76321205e1e7a105d4340b |
-| Kexts/RestrictEvents.kext | 1.1.6 | 16979236f272c0500913882e5347e38d5bad1841ea619fe5a0311e9f768aea4e |
-| Kexts/DebugEnhancer.kext | 1.1.1 | 22ee3825ec574833f53cd673326b826c0ceec7d4ae74a48892b6512dd58f1f21 |
-| Kexts/RembrandtGfx.kext | 0.1.0 | c19addede6ac00b365c998feb315bb4fe0459796583b2bc97eba7577c4c35d0e |
-| Kexts/VirtualSMC.kext | 1.3.9 | bf91e9542b86c20acaf210353a93742291c49328e2d14b03fa0fa4fc52b3b5ce |
-| Kexts/SMCBatteryManager.kext | 1.3.9 | 791d81018a5374ddc63b8d97ba976e03bab6d241fec08ec3487e4c4e74fc24e4 |
-| Kexts/ECEnabler.kext | 1.0.6 | 9ee3c3ea59b95c248d1e7425afe3fe1beaaa666274516e562397932b4bfe43f0 |
-| Kexts/AppleMCEReporterDisabler.kext | 1.2 | 597ee9b2c34ef29bc6b9c2774c2e0c41e2a7847e6a99bdad595072c0961f4253 |
-| Kexts/NVMeFix.kext | 1.1.3 | 3e2632eaf09c6cb87e88c5681371e194c53b6653ddbf8693f0bbb1ae42470ef8 |
-| Kexts/AMFIPass.kext | 1.4.1 | 4c35bc196d35c69b5f9dca83fe733801211c7828716f51585c7f5450039ca884 |
-| Kexts/VoodooPS2Controller.kext | 2.3.8 | be6f3aa9dc88954462e422df78d8d7d129cb91b8fd03c4018ef04cc9f472e8f0 |
-| Kexts/VoodooPS2Controller.kext/Contents/PlugIns/VoodooPS2Keyboard.kext | 2.3.8 | a1e4903278b2028da9fea8feeb911026fb029ed8164d947bd7481245ae86193b |
-| Kexts/VoodooI2C.kext/Contents/PlugIns/VoodooInput.kext | 1.1.7 | fbf4a9d8b872233ca6c221f9297ec4ca30eeaca2fa37ea76bb7e2f61fe49bf79 |
-| Kexts/VoodooI2C.kext/Contents/PlugIns/VoodooI2CServices.kext | 1 | de879ea39246f5ab768426846c435f9c7ab5d0bff8207101c4f0e986473e2fb6 |
-| Kexts/VoodooI2C.kext/Contents/PlugIns/VoodooGPIO.kext | 1.1 | db74fb3cf8537cbd8241326c467a428ee5e38a7c034ad041e121d73d2a76eb69 |
-| Kexts/VoodooI2C.kext | 2.9.1 | f5743e7b13328a32835460134ef76e7e2a0096926d576fd925a8a40d8148c346 |
-| Kexts/VoodooI2CHID.kext | 1 | 578c2dd44ea402697c1a96586ce14fd17638ea37e385666c9a07c550415534cf |
-| Kexts/USBToolBox.kext | 1.2.0 | c5c8dc205a079ee3f90b7875fb5ff622e4f15d32f29cf519123dab2822c422b7 |
-| Kexts/UTBMap.kext | 1.1 | e3a3876d5895d7cf5cd7a5e47e6801e82773c300ae2950d6b0bfc0ef4e1b04ba |
-| Kexts/XhciNudge.kext | 1.0.0 | a233ff60358b8fe131f636f374cee66912ef7ab8b2b20b3a27620ce964984afd |
-| Kexts/RTL812xLucy.kext | 1.1.302 | 44c513568a90a68c1ffc3ff2ca044080ff2f8834c42fae64c792ad40c5c17aec |
-| Kexts/AirportMtkWlan.kext | 1.5.0 | 5c0025592cdf26e605113dcace7d5c8e836e99440280f39b472b0f5747134099 |
-| Kexts/BlueToolFixup.kext | 2.7.3 | e11fc0299c230e716fbbb9d2eb6df54c1494338a9201f903bab22c410ff57f0b |
-| Kexts/SimpleMtkBtFw.kext | 1.0.0 | 8079337d3bd2ef9e2d886ca8987272a4823ddb9bfc80502e28f4d075d0fd660b |
-| Kexts/AppleALC.kext | 1.9.8 | 690b96189491b9d6f64aa552da6684714d80ade4ad4ec9027251c3257a2d16e8 |
-| Kexts/SimpleHDA.kext | 1.0.1 | cdd60d8a84fa6d84077b66a5b11655e2380d0722844749383cf8590e36412880 |
-| Kexts/BrightnessKeys.kext | 1.0.3 | 74c5cbc2dbeba0aec76f53582c350d7d2b42dc93f23a81884f288805c7add662 |
-| Kexts/AMDRyzenCPUPowerManagement.kext | 3.34.0 | 41e6409023449e8aa2ef5db586f01f0a59eb9f407c103354c8aba3a8af0d5151 |
-| Kexts/SMCAMDProcessor.kext | 3.34.0 | 075bb7207dbba94ca57af29905ad4cd569fb4785c3294126efd2e1ff7ac99841 |
-| ACPI/SSDT-CPUR.aml | — | 14618edf849ce84795b1bead6f83101dd0c76aa6be718cdd250b8593312500a8 |
-| ACPI/SSDT-EC-USBX.aml | — | 2b0a8fba73535b7ced5edb45de470359d510a488e86ab4ad01f3887e0bd86455 |
-| ACPI/SSDT-PNLF.aml | — | bbb237ca96493a5d89a89c7a1af29996d166fbbcbbda1baeda2b23d8478de699 |
-| ACPI/SSDT-CODE01-I2C.aml | — | 37e57b7a39d5e72a1126063f6e146ef5d6ac90a8747dfd3d57b872e735051b40 |
-| ACPI/SSDT-CODE01-F14.aml | — | 0765401653baa64c5dd6257a7eddda46fd085b7aee6d5913fbdb31c1bef5bd29 |
-| Drivers/OpenRuntime.efi | — | 12b9c3048bf4cd21133765bdc1355db513d7c60430347defcade1445e2a0b693 |
-| Drivers/OpenHfsPlus.efi | — | 983882fdf09109a71cf7f032491a97c15023b446e048be57b321a5def87eb4b1 |
-| Tools/OpenShell.efi | — | 15c3b2a0cffecf8865525daa1b590d2605a6c8e093f93019608e750d37db3791 |
-| Tools/OpenControl.efi | — | 4038ee3d771fffcafa2a742da5d57dc2c4cbaf3fa8add69f38d964f7d8161d12 |
-| Tools/Map72d80ecbc5/OpenShell.efi | — | 15c3b2a0cffecf8865525daa1b590d2605a6c8e093f93019608e750d37db3791 |
+| 原盘文件 | 包版本 | 状态或目录 | SHA-256 |
+|---|---|---|---|
+| `Kexts/AMDRyzenCPUPowerManagement.kext/Contents/MacOS/AMDRyzenCPUPowerManagement` | 3.34.0 | 启用 | `41e6409023449e8aa2ef5db586f01f0a59eb9f407c103354c8aba3a8af0d5151` |
+| `Kexts/AMFIPass.kext/Contents/MacOS/AMFIPass` | 1.4.1 | 启用 | `4c35bc196d35c69b5f9dca83fe733801211c7828716f51585c7f5450039ca884` |
+| `Kexts/AirportMtkWlan.kext/Contents/MacOS/AirportMtkWlan` | 2.4.0 | 启用 | `4ef378b77adc3e0262d0e3ea1f9cbac9d144f6669d343a2db6f042cf1bd4b99f` |
+| `Kexts/AppleALC.kext/Contents/MacOS/AppleALC` | 1.9.8 | 启用 | `690b96189491b9d6f64aa552da6684714d80ade4ad4ec9027251c3257a2d16e8` |
+| `Kexts/AppleMCEReporterDisabler.kext/Contents/Info.plist` | 1.2 | 启用 | `597ee9b2c34ef29bc6b9c2774c2e0c41e2a7847e6a99bdad595072c0961f4253` |
+| `Kexts/BlueToolFixup.kext/Contents/MacOS/BlueToolFixup` | 2.7.3 | 启用 | `e11fc0299c230e716fbbb9d2eb6df54c1494338a9201f903bab22c410ff57f0b` |
+| `Kexts/BrightnessKeys.kext/Contents/MacOS/BrightnessKeys` | 1.0.3 | 启用 | `74c5cbc2dbeba0aec76f53582c350d7d2b42dc93f23a81884f288805c7add662` |
+| `Kexts/Code01FanProbeV2.kext/Contents/MacOS/Code01FanProbeV2` | 1.1.0 | 未列入 | `3b7150a9e30373f6d7c5e027538dac10d3f62d34cb290c7e7df76fe5d0e6576d` |
+| `Kexts/Code01SMCFans.kext/Contents/MacOS/Code01SMCFans` | 1.0.0 | 启用 | `81d763eeb3c6c56c66a8bb6b48941b09e5bdf0348fad7d90562a809300bbcf4f` |
+| `Kexts/DebugEnhancer.kext/Contents/MacOS/DebugEnhancer` | 1.1.1 | 禁用 | `22ee3825ec574833f53cd673326b826c0ceec7d4ae74a48892b6512dd58f1f21` |
+| `Kexts/ECEnabler.kext/Contents/MacOS/ECEnabler` | 1.0.6 | 启用 | `9ee3c3ea59b95c248d1e7425afe3fe1beaaa666274516e562397932b4bfe43f0` |
+| `Kexts/Lilu.kext/Contents/MacOS/Lilu` | 1.7.3 | 启用 | `6bc64e6d9e1b4dd1f7c6477365d0b7f14734aa00be76321205e1e7a105d4340b` |
+| `Kexts/NVMeFix.kext/Contents/MacOS/NVMeFix` | 1.1.3 | 启用 | `3e2632eaf09c6cb87e88c5681371e194c53b6653ddbf8693f0bbb1ae42470ef8` |
+| `Kexts/RTL812xLucy.kext/Contents/MacOS/RTL812xLucy` | 1.1.302 | 启用 | `44c513568a90a68c1ffc3ff2ca044080ff2f8834c42fae64c792ad40c5c17aec` |
+| `Kexts/RembrandtGfx.kext/Contents/MacOS/RembrandtGfx` | 0.1.0 | 启用 | `c19addede6ac00b365c998feb315bb4fe0459796583b2bc97eba7577c4c35d0e` |
+| `Kexts/RestrictEvents.kext/Contents/MacOS/RestrictEvents` | 1.1.6 | 启用 | `16979236f272c0500913882e5347e38d5bad1841ea619fe5a0311e9f768aea4e` |
+| `Kexts/SMCAMDProcessor.kext/Contents/MacOS/SMCAMDProcessor` | 3.34.0 | 启用 | `27a60b60f80f2e93bde7fdbde0e228ccba3812a6b34eaabc97fe5c62ef3c4dc0` |
+| `Kexts/SMCBatteryManager.kext/Contents/MacOS/SMCBatteryManager` | 1.3.9 | 启用 | `791d81018a5374ddc63b8d97ba976e03bab6d241fec08ec3487e4c4e74fc24e4` |
+| `Kexts/SimpleHDA.kext/Contents/MacOS/SimpleHDA` | 1.0.2 | 启用 | `78914c0dc1c8ad7143e35b2e9d329be35d30b24df32f69843096a8aa1eb92833` |
+| `Kexts/SimpleMtkBtFw.kext/Contents/MacOS/SimpleMtkBtFw` | 1.0.0 | 启用 | `8079337d3bd2ef9e2d886ca8987272a4823ddb9bfc80502e28f4d075d0fd660b` |
+| `Kexts/USBToolBox.kext/Contents/MacOS/USBToolBox` | 1.2.0 | 启用 | `c5c8dc205a079ee3f90b7875fb5ff622e4f15d32f29cf519123dab2822c422b7` |
+| `Kexts/UTBMap.kext/Contents/Info.plist` | 1.1 | 启用 | `e3a3876d5895d7cf5cd7a5e47e6801e82773c300ae2950d6b0bfc0ef4e1b04ba` |
+| `Kexts/VirtualSMC.kext/Contents/MacOS/VirtualSMC` | 1.3.9 | 启用 | `bf91e9542b86c20acaf210353a93742291c49328e2d14b03fa0fa4fc52b3b5ce` |
+| `Kexts/VoodooI2C.kext/Contents/MacOS/VoodooI2C` | 2.9.1 | 启用 | `f5743e7b13328a32835460134ef76e7e2a0096926d576fd925a8a40d8148c346` |
+| `Kexts/VoodooI2C.kext/Contents/PlugIns/VoodooGPIO.kext/Contents/MacOS/VoodooGPIO` | 1.1 | 启用 | `db74fb3cf8537cbd8241326c467a428ee5e38a7c034ad041e121d73d2a76eb69` |
+| `Kexts/VoodooI2C.kext/Contents/PlugIns/VoodooI2CServices.kext/Contents/MacOS/VoodooI2CServices` | 1 | 启用 | `de879ea39246f5ab768426846c435f9c7ab5d0bff8207101c4f0e986473e2fb6` |
+| `Kexts/VoodooI2C.kext/Contents/PlugIns/VoodooInput.kext/Contents/MacOS/VoodooInput` | 1.1.7 | 启用 | `fbf4a9d8b872233ca6c221f9297ec4ca30eeaca2fa37ea76bb7e2f61fe49bf79` |
+| `Kexts/VoodooI2CHID.kext/Contents/MacOS/VoodooI2CHID` | 1 | 启用 | `578c2dd44ea402697c1a96586ce14fd17638ea37e385666c9a07c550415534cf` |
+| `Kexts/VoodooPS2Controller.kext/Contents/MacOS/VoodooPS2Controller` | 2.3.8 | 启用 | `be6f3aa9dc88954462e422df78d8d7d129cb91b8fd03c4018ef04cc9f472e8f0` |
+| `Kexts/VoodooPS2Controller.kext/Contents/PlugIns/VoodooInput.kext/Contents/MacOS/VoodooInput` | 1.1.7 | 未列入 | `960a2b41616ad1a62fa6157e6a99c3d4d20e896b20dd7271ce2c6839cf725e31` |
+| `Kexts/VoodooPS2Controller.kext/Contents/PlugIns/VoodooPS2Keyboard.kext/Contents/MacOS/VoodooPS2Keyboard` | 2.3.8 | 启用 | `a1e4903278b2028da9fea8feeb911026fb029ed8164d947bd7481245ae86193b` |
+| `Kexts/VoodooPS2Controller.kext/Contents/PlugIns/VoodooPS2Mouse.kext/Contents/MacOS/VoodooPS2Mouse` | 2.3.8 | 未列入 | `075be10067839c38366da4f8864a87506e0c5d0305f98e540cd30e6da9adacab` |
+| `Kexts/VoodooPS2Controller.kext/Contents/PlugIns/VoodooPS2Trackpad.kext/Contents/MacOS/VoodooPS2Trackpad` | 2.3.8 | 未列入 | `e42cd2f68ee472829051b1c1f2b503c6db33c006ee4035e5698d104fe3c20049` |
+| `Kexts/XhciNudge.kext/Contents/MacOS/XhciNudge` | 1.0.0 | 启用 | `a233ff60358b8fe131f636f374cee66912ef7ab8b2b20b3a27620ce964984afd` |
+| `ACPI/SSDT-CODE01-F14.aml` | — | ACPI | `0765401653baa64c5dd6257a7eddda46fd085b7aee6d5913fbdb31c1bef5bd29` |
+| `ACPI/SSDT-CODE01-I2C.aml` | — | ACPI | `37e57b7a39d5e72a1126063f6e146ef5d6ac90a8747dfd3d57b872e735051b40` |
+| `ACPI/SSDT-CPUR.aml` | — | ACPI | `14618edf849ce84795b1bead6f83101dd0c76aa6be718cdd250b8593312500a8` |
+| `ACPI/SSDT-EC-USBX.aml` | — | ACPI | `2b0a8fba73535b7ced5edb45de470359d510a488e86ab4ad01f3887e0bd86455` |
+| `ACPI/SSDT-PNLF.aml` | — | ACPI | `bbb237ca96493a5d89a89c7a1af29996d166fbbcbbda1baeda2b23d8478de699` |
+| `Drivers/OpenCanopy.efi` | — | Drivers | `2f1e051b8339803e4941daeea46a8e4033638e178ee971e56828519f6fba8503` |
+| `Drivers/OpenHfsPlus.efi` | — | Drivers | `983882fdf09109a71cf7f032491a97c15023b446e048be57b321a5def87eb4b1` |
+| `Drivers/OpenRuntime.efi` | — | Drivers | `12b9c3048bf4cd21133765bdc1355db513d7c60430347defcade1445e2a0b693` |
+| `Tools/Map72d80ecbc5/OpenShell.efi` | — | Tools | `15c3b2a0cffecf8865525daa1b590d2605a6c8e093f93019608e750d37db3791` |
+| `Tools/Map72d80ecbc5/startup.nsh` | — | Tools | `1d8bc519086540e7cc26d7b87eea066206284b03b516d079bdba13eaf56e321b` |
+| `Tools/OpenControl.efi` | — | Tools | `4038ee3d771fffcafa2a742da5d57dc2c4cbaf3fa8add69f38d964f7d8161d12` |
+| `Tools/OpenShell.efi` | — | Tools | `15c3b2a0cffecf8865525daa1b590d2605a6c8e093f93019608e750d37db3791` |
+| `Resources/Font/Font_1x.bin` | — | Resources | `5c25792248d6d2d6e538ab795d05cdc96cb871ca28fe38fa040ff98fec624e95` |
+| `Resources/Font/Font_1x.png` | — | Resources | `702a639bdef7cf93d6145d08af7a8092c4707c08cfba3769253f1c0bb19b1b94` |
+| `Resources/Font/Font_2x.bin` | — | Resources | `b36ad2b2dcdde146759452d2514b7f7800b9c6898fa284566965d69f611bb188` |
+| `Resources/Font/Font_2x.png` | — | Resources | `4fb45cd7c411a0fa2fca0ea4c1fc2a0130f8af0bcdc71274ec80fbb19f14ac4e` |
+| `Resources/Font/Terminus.hex` | — | Resources | `b735876e698c5bf1ee3445efafd87d834b5fb68e40788f477bcbd8bc7ce0086d` |
+| `Resources/Font/TerminusCore.hex` | — | Resources | `564b9c0dabfb1f70f557b510161b489a287f75c8e5787351329347b5448a484b` |
+| `Resources/Image/Blackosx/PlainWhite/Apple.icns` | — | Resources | `5c3c2599d6100fd1cea8f00d2ab489a0327b345c2803612fcc702ecb80396a62` |
+| `Resources/Image/Blackosx/PlainWhite/AppleRecv.icns` | — | Resources | `fc180d0432bad63b9107d7a76a23156ca4c14e9ac5c01f924ef6ba372a3073da` |
+| `Resources/Image/Blackosx/PlainWhite/AppleTM.icns` | — | Resources | `64f31d67d65d2351309bc32f44c4972b48510b3b245f9265e3ce3b57ce7ebb0c` |
+| `Resources/Image/Blackosx/PlainWhite/BtnFocus.icns` | — | Resources | `212e108c036baeda95163239b3f7ba7850c8681f4d2e1a490f45123ba9bbccdf` |
+| `Resources/Image/Blackosx/PlainWhite/Cursor.icns` | — | Resources | `26ae7219502f3d5afabf8b419347bc82d0ba26a144ac2d07e01f7d291eff600d` |
+| `Resources/Image/Blackosx/PlainWhite/Dot.icns` | — | Resources | `01a532a925dccee47ddddcff2e0cf5bb99d8511d223ea73bae98b398def50383` |
+| `Resources/Image/Blackosx/PlainWhite/Enter.icns` | — | Resources | `e9d470bf199b55f5b69d87cac644a6c2eab16972046b4785399a2781c9b960f4` |
+| `Resources/Image/Blackosx/PlainWhite/ExtAppleRecv.icns` | — | Resources | `62374830c08e1c55a4bd38e10c8861664927d3322f7ad38e13f7ca1e5909011b` |
+| `Resources/Image/Blackosx/PlainWhite/ExtAppleTM.icns` | — | Resources | `7c821d9f307e4dd0305c7e7271bf990f727a654541957905a76fd6004badc830` |
+| `Resources/Image/Blackosx/PlainWhite/ExtHardDrive.icns` | — | Resources | `fb8a9d0a558deb0919d9634c509ccfada0957e288a99dd5245bf98e3c8307710` |
+| `Resources/Image/Blackosx/PlainWhite/FirmwareSettings.icns` | — | Resources | `fc180d0432bad63b9107d7a76a23156ca4c14e9ac5c01f924ef6ba372a3073da` |
+| `Resources/Image/Blackosx/PlainWhite/HardDrive.icns` | — | Resources | `31bc2517fcda7815df6735d6335f396991a73924cda0a4e0467de323f33f9b43` |
+| `Resources/Image/Blackosx/PlainWhite/Left.icns` | — | Resources | `e1164d66ee772488c0063d62944551dc822583a6fd821d933431c5b6506021b7` |
+| `Resources/Image/Blackosx/PlainWhite/Lock.icns` | — | Resources | `b5cc458e76b6084e3c9b7e9d487c1eb3fda6e4e75d4f2814bf77c03a07d0fd1c` |
+| `Resources/Image/Blackosx/PlainWhite/NetworkBoot.icns` | — | Resources | `fc180d0432bad63b9107d7a76a23156ca4c14e9ac5c01f924ef6ba372a3073da` |
+| `Resources/Image/Blackosx/PlainWhite/OpticalDrive.icns` | — | Resources | `680cadd001ecde81a229efa4010993fa24a1e750c69a7e8b89864aeafda4edea` |
+| `Resources/Image/Blackosx/PlainWhite/Password.icns` | — | Resources | `41f06cfdda896309ce5e9b5090aeb9c27ec122e611b3ee6781800c30a9249554` |
+| `Resources/Image/Blackosx/PlainWhite/Restart.icns` | — | Resources | `e209f499b0b7146681c7e2e6bdfb704cad77a5a53c3e5d54f4e2619130b203c9` |
+| `Resources/Image/Blackosx/PlainWhite/Right.icns` | — | Resources | `e4fd0804750b2bdb200a5a330fdb7e6215d15078ad2636bd59f6a42a7fafe072` |
+| `Resources/Image/Blackosx/PlainWhite/Selected.icns` | — | Resources | `bb2ad2a4a0a8e7cf485c76ed2d81c0bf3df47213175071b3a03def78c39162cb` |
+| `Resources/Image/Blackosx/PlainWhite/Selector.icns` | — | Resources | `1f129428719c1211ff45f79bcbdfa723369eeba1669877bda2620e3cd99b028f` |
+| `Resources/Image/Blackosx/PlainWhite/SetDefault.icns` | — | Resources | `67d3fc19ee6dbec418707622a46e0e2a13d1655c9cd3c84086fc6c6f5f3dc43a` |
+| `Resources/Image/Blackosx/PlainWhite/Shell.icns` | — | Resources | `a0c5aec926f6e464b36c616f3db13f0c221f398ceb4837cb8da143e041417a09` |
+| `Resources/Image/Blackosx/PlainWhite/ShutDown.icns` | — | Resources | `bb45a9e0150df64103c4983471e73525b7fb9e32563714ab14af67c1f806002d` |
+| `Resources/Image/Blackosx/PlainWhite/Tool.icns` | — | Resources | `5fbc68bf73fae6827666691df931285cb94fdece85460c9704b64870967c1985` |
+| `Resources/Image/Blackosx/PlainWhite/Windows.icns` | — | Resources | `49325d9345e80c3ffab0e801736817ff14204ecd394f510091fe714adadd2f9c` |
+| `Resources/Label/Apple.l2x` | — | Resources | `6aa42eb95f29e079d9c8cc3d0f7389e86bb2687a22d8b1f998e4cc887b0ff01d` |
+| `Resources/Label/Apple.lbl` | — | Resources | `05ebabf70939c3192689dd8e10ed67ee126bef9b0011a11b8a5b1fb6cb07b159` |
+| `Resources/Label/AppleRecv.l2x` | — | Resources | `e392929ade151bd3a9aa1be5af3172cd8b62ea4d5a71d0f5d23284eeed4b068c` |
+| `Resources/Label/AppleRecv.lbl` | — | Resources | `64d97c131c4898e9658dcaed6f41d18fdc99c2f3ce57b6c17fe51582ad6ab8dc` |
+| `Resources/Label/AppleTM.l2x` | — | Resources | `be554bcb496358e27afc22c104a8b7b53b278b7cd235048b032de0ac9bf715e7` |
+| `Resources/Label/AppleTM.lbl` | — | Resources | `14740dfb9ae756da0bbe711849698e4ffadce1af579b4acf8782f4148a9a76d0` |
+| `Resources/Label/EFIBoot.l2x` | — | Resources | `b54ab5ad6efaa91faaad7548f5123c6e7a8259f967016b469e10e0093838219e` |
+| `Resources/Label/EFIBoot.lbl` | — | Resources | `65ccb5c20f0d66a66651a710872e8a907d7d41b7049c647d620bcad2ca8e35b0` |
+| `Resources/Label/FirmwareSettings.l2x` | — | Resources | `b394d10906753ac6b4b2093a3faa910f47c63b66a75d158af7c9b4bc5bb44f7d` |
+| `Resources/Label/FirmwareSettings.lbl` | — | Resources | `684cf28697853dde9a7b0dd808abdf9f3a1addc92cd18bd7cfc967ef2cf2e1e0` |
+| `Resources/Label/NetworkBoot.l2x` | — | Resources | `97d240031c58bd57212e6ce6669d09d65227aab5925bbf774fdae52f750b2fc3` |
+| `Resources/Label/NetworkBoot.lbl` | — | Resources | `4c43c69b135197fbaf8ab07f16e20caeb49f487300fd223215bcbc61a37927b2` |
+| `Resources/Label/Other.l2x` | — | Resources | `6d3a2a558fee3182b56d92112978d6df263fafc5088bfbcab4cc487e5a91bcf1` |
+| `Resources/Label/Other.lbl` | — | Resources | `9aa2273bf7f99fbabc7ee9040c5ce8990945c092f8431611aa572616827f7fca` |
+| `Resources/Label/ResetNVRAM.l2x` | — | Resources | `85830a7a31ec8e232bb894d15a56f58211982c3f675a3eb6fe8190f403000643` |
+| `Resources/Label/ResetNVRAM.lbl` | — | Resources | `c7f13025cc256d057a0262a080ec0ed933fff720218bbf47c8762f2fe4350098` |
+| `Resources/Label/SIPDisabled.l2x` | — | Resources | `49eeda24c9b7b6253186331f9c3eff8bbab7287dbba0caa1b8cd57df10af4318` |
+| `Resources/Label/SIPDisabled.lbl` | — | Resources | `4b15858879b7e012719cfd8b70928db011464d7482116b948f48c9b7b5b033a4` |
+| `Resources/Label/SIPEnabled.l2x` | — | Resources | `f22ce9288f8859aa0ce7609e4e20d36c3129fa580056a1c7a783aa65bb900430` |
+| `Resources/Label/SIPEnabled.lbl` | — | Resources | `5055101c0062c6111a5348ebefc167406050c86ca07c51880dd25879d531be57` |
+| `Resources/Label/Shell.l2x` | — | Resources | `88bfe376d4d3efcc1ae36875b7ae0dc1fdf27f7a3c2d859b0b8a5f87f63ad1bf` |
+| `Resources/Label/Shell.lbl` | — | Resources | `ef2b6cd9fc4e11c3ed558555fcfbe9fb3377fd5d87212ceb5e1dc1fa945e0445` |
+| `Resources/Label/Tool.l2x` | — | Resources | `2fd447ae24b4c1b43a631f5a116a1b5a59c58f49959fce4c5fed7e774f07bf24` |
+| `Resources/Label/Tool.lbl` | — | Resources | `8009b579c70b91f032912694dd25da86bde6c194df1765914d099d8d8e4e7b35` |
+| `Resources/Label/Windows.l2x` | — | Resources | `c64885a9f5b7717321a49927de98f14d19cbb7ae121a1d0f9f62d7d74daf43e0` |
+| `Resources/Label/Windows.lbl` | — | Resources | `a19afffbcff69562165a6ec37125f07b140dc58f0f14d1522c326c5cab3c09b3` |

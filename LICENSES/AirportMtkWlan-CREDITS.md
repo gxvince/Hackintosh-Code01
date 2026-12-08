@@ -37,6 +37,33 @@ files.
 - MT7921/RZ608 bring-up, 802.11n/ac, Tahoe build of AirportMtkWlan and
   integration with this hardware layer: flxxxxddd
   (https://github.com/flxxxxddd/SimpleMtkWlan).
+- Aswini Soni (Arxusion): WPA2/WPA3 transition mode association fixes, selective
+  PMF/MFP negotiation for mixed APs, WCL authentication mapping, country code
+  configuration improvements, release packaging, and stability optimizations.
+- YYavicWiFi by yusufcanyavic (https://github.com/yusufcanyavic/YYavicWiFi,
+  `GPL-3.0-or-later`): 256-entry RX BlockAck reorder window and 100 ms gap
+  timeout (`ieee80211_node.h`), HE STA firmware TLV builder (`mwx_yy_sta_he_tlv`),
+  and RX A-MSDU reassembly (`mwx_amsdu_*`).
+- Community PRs & Clean C++ Root-Cause Integrations:
+  - XiaoweiTSN (PR #25 / `chore/core-foundation-baseline`): macOS deployment target & build compatibility updates, 32-bit IOMMU DMA mapping safety, `_if_input` hot-path cleanup, and Tahoe AWDL ABI struct fixes.
+  - SevenStar77777 / yuanshuai2017 (PR #27): lockless 3-state CAS descriptor cleanup, bgscan cancellation & scan-abort event notification, scan sequence masking, and association-defer state safety.
+  - yuanshuai2017 (PR #28): Tahoe `IO80211AWDLProtocol` / HW OMAC bidirectional AWDL integration (for the separate AWDL Beta track).
+  - netsflex (PR #29): `mwx_dma_rx_dequeue` cached `dm_mapsize` fix before `bus_dmamap_unload` (`v2.3.2` critical RX fix).
+  - Giraffe12311 (PRs #30 / #31 / #34 / #35 / #37 / #42): RX-direction WTBL
+    Block Ack programming (`mwx_alloc_wtbl_ba`), open-network TX A-MPDU aggregation
+    (`ieee80211_can_use_ampdu` relaxation + deferred EBUSY WTBL BA handshake via
+    `mwx_ba_task`), per-frame `MT_TXD3_BA_DISABLE` removal, raw contiguous
+    cacheable RX data ring (8 KB slots, slot-spanning bounded record reassembly),
+    cacheable descriptor/TXWI memory + `bus_dmamap_sync` ordering +
+    `MT_DMA_CTL_DMA_DONE` dequeue guard + TXWI management-frame reserve,
+    per-TID RX A-MSDU reassembly identity (`sc_amsdu_tid`), and RX A-MSDU
+    subframe bounds (`8..2304 B`) & LLC/SNAP header validation, each with host
+    ASan/UBSan tests.
+  - yuanshuai2017 (PR #44): bidirectional Wi-Fi 6 HE80 2SS AWDL (`OpClass 128`, P-RXV HE upgrade), hardware TX A-MSDU (`3839B`) + direct TX pump, and `AirportMtkBtPatcher` `DisableEnhancedConnections` fix for Tahoe `STATUS 712` crash loops.
+  - yunssahn (Issue #22): AMD Ryzen / MT7922 diagnostic logs pinpointing attach ASPM ordering, PCIe FLR D0 + WFSYS reset recovery, `IOPCIEDeviceWrapper` workloop lifetime, and `mtk-grab-logs.sh` budget scheduling.
+  - Arxusion (`AppleSunriseWLAN`) & `morluto/rea`: reverse-engineering validation
+    of native macOS Sequoia/Tahoe Apple80211/IO80211AWDLProtocol vtables,
+    standalone channel 6 AWDL TX, and live AWDL getters across MT7921 and MT7922.
 
 ## Current Project Work
 
@@ -47,6 +74,8 @@ files.
 
 ## License Notes
 
-The top-level project is distributed under GPLv2. Individual files may include
-more specific GPL, BSD, OpenBSD, NetBSD, FreeBSD, or permissive license notices;
-those notices remain authoritative for the corresponding files.
+The top-level project is distributed under GNU GPL v3 or later (`GPL-3.0-or-later`;
+see `LICENSE`) to maintain compatibility with integrated `GPL-3.0-or-later`
+contributions such as `YYavicWiFi`. Individual files may include more specific
+GPL, BSD, OpenBSD, NetBSD, FreeBSD, or permissive license notices; those notices
+remain authoritative for the corresponding files.
