@@ -709,7 +709,7 @@
 				<key>BundlePath</key>
 				<string>AirportMtkWlan.kext</string>
 				<key>Comment</key>
-				<string></string>
+				<string>MediaTek Wi-Fi and AWDL 2.4.3</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>
@@ -729,27 +729,9 @@
 				<key>Comment</key>
 				<string></string>
 				<key>Enabled</key>
-				<true/>
+				<false/>
 				<key>ExecutablePath</key>
 				<string>Contents/MacOS/BlueToolFixup</string>
-				<key>MaxKernel</key>
-				<string>25.6.0</string>
-				<key>MinKernel</key>
-				<string>25.6.0</string>
-				<key>PlistPath</key>
-				<string>Contents/Info.plist</string>
-			</dict>
-			<dict>
-				<key>Arch</key>
-				<string>x86_64</string>
-				<key>BundlePath</key>
-				<string>SimpleMtkBtFw.kext</string>
-				<key>Comment</key>
-				<string></string>
-				<key>Enabled</key>
-				<true/>
-				<key>ExecutablePath</key>
-				<string>Contents/MacOS/SimpleMtkBtFw</string>
 				<key>MaxKernel</key>
 				<string>25.6.0</string>
 				<key>MinKernel</key>
@@ -862,6 +844,42 @@
 				<string>25.6.0</string>
 				<key>MinKernel</key>
 				<string>25.6.0</string>
+				<key>PlistPath</key>
+				<string>Contents/Info.plist</string>
+			</dict>
+			<dict>
+				<key>Arch</key>
+				<string>x86_64</string>
+				<key>BundlePath</key>
+				<string>AirportMtkBtPatcher.kext</string>
+				<key>Comment</key>
+				<string>MediaTek Bluetooth 2.4.3</string>
+				<key>Enabled</key>
+				<true/>
+				<key>ExecutablePath</key>
+				<string>Contents/MacOS/AirportMtkBtPatcher</string>
+				<key>MaxKernel</key>
+				<string></string>
+				<key>MinKernel</key>
+				<string></string>
+				<key>PlistPath</key>
+				<string>Contents/Info.plist</string>
+			</dict>
+			<dict>
+				<key>Arch</key>
+				<string>x86_64</string>
+				<key>BundlePath</key>
+				<string>AirportMtkBtFw.kext</string>
+				<key>Comment</key>
+				<string>MediaTek Bluetooth 2.4.3</string>
+				<key>Enabled</key>
+				<true/>
+				<key>ExecutablePath</key>
+				<string>Contents/MacOS/AirportMtkBtFw</string>
+				<key>MaxKernel</key>
+				<string></string>
+				<key>MinKernel</key>
+				<string></string>
 				<key>PlistPath</key>
 				<string>Contents/Info.plist</string>
 			</dict>
@@ -1718,7 +1736,7 @@
 			<key>7C436110-AB2A-4BBB-A880-FE41995C9F82</key>
 			<dict>
 				<key>boot-args</key>
-				<string>-amfipassbeta -vi2c-force-polling -rmbnomode2 -rmbvcnprep -rmbcmdstaging -rmballoclow -rmbnousb4sleep -rmbnonvcopy -rmbsvgaveto alcid=37</string>
+				<string>-amfipassbeta -vi2c-force-polling -rmbnomode2 -rmbvcnprep -rmbcmdstaging -rmballoclow -rmbnousb4sleep -rmbnonvcopy -rmbsvgaveto alcid=37 bt_pcie_srs=1 bt-transport-override=0</string>
 				<key>csr-active-config</key>
 				<data>
 				AwIAAA==

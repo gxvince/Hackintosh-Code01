@@ -21,7 +21,7 @@
 |---|---|---|
 | AMDRyzenCPUPowerManagement.kext | [项目源码](https://github.com/DrogaBox/SMCAMDProcessor-personal/tree/v3.34.0) | 启用 |
 | AppleALC.kext | [项目源码](https://github.com/acidanthera/AppleALC) | 启用 |
-| BlueToolFixup.kext | [项目源码](https://github.com/acidanthera/BrcmPatchRAM/tree/65389020769837e92e9fb939bac34bd9a3e25bb2) | 启用 |
+| BlueToolFixup.kext | [项目源码](https://github.com/acidanthera/BrcmPatchRAM/tree/65389020769837e92e9fb939bac34bd9a3e25bb2) | 禁用 |
 | BrightnessKeys.kext | [项目源码](https://github.com/acidanthera/BrightnessKeys) | 启用 |
 | DebugEnhancer.kext | [项目源码](https://github.com/acidanthera/DebugEnhancer) | 禁用 |
 | Lilu.kext | [项目源码](https://github.com/acidanthera/Lilu) | 启用 |
@@ -30,8 +30,9 @@
 | RestrictEvents.kext | [项目源码](https://github.com/acidanthera/RestrictEvents) | 启用 |
 | SMCAMDProcessor.kext | [项目源码](https://github.com/DrogaBox/SMCAMDProcessor-personal/tree/v3.34.0) | 启用 |
 | SMCBatteryManager.kext | [项目源码](https://github.com/acidanthera/VirtualSMC) | 启用 |
-| SimpleMtkBtFw.kext | [项目源码](https://github.com/laobamac/SimpleMtkBtFw/tree/1.0.0) | 启用 |
-| AirportMtkWlan.kext | [Arxusion 2.4.0 Tahoe 发布包](https://github.com/Arxusion/AirportMtkWlan/releases/download/v2.4.0/AirportMtkWlan-Tahoe-v2.4.0.zip) | 启用，主程序与原盘一致 |
+| AirportMtkWlan.kext | [Arxusion v2.4.3](https://github.com/Arxusion/AirportMtkWlan/releases/tag/v2.4.3) | 启用 |
+| AirportMtkBtPatcher.kext | [Arxusion v2.4.3](https://github.com/Arxusion/AirportMtkWlan/releases/tag/v2.4.3) | 启用 |
+| AirportMtkBtFw.kext | [Arxusion v2.4.3](https://github.com/Arxusion/AirportMtkWlan/releases/tag/v2.4.3) | 启用 |
 | Code01SMCFans.kext | Code01 专用 SMC 风扇插件，确切源码提交未核实 | 启用 |
 | Code01FanProbeV2.kext | Code01 专用风扇探测工具，确切源码提交未核实 | 未列入配置 |
 | UTBMap.kext | 本机 USB 端口映射 | 启用 |

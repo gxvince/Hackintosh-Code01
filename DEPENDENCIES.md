@@ -6,10 +6,12 @@
 |---|---|---|---|
 | `Kexts/AMDRyzenCPUPowerManagement.kext/Contents/MacOS/AMDRyzenCPUPowerManagement` | 3.34.0 | 启用 | `41e6409023449e8aa2ef5db586f01f0a59eb9f407c103354c8aba3a8af0d5151` |
 | `Kexts/AMFIPass.kext/Contents/MacOS/AMFIPass` | 1.4.1 | 启用 | `4c35bc196d35c69b5f9dca83fe733801211c7828716f51585c7f5450039ca884` |
-| `Kexts/AirportMtkWlan.kext/Contents/MacOS/AirportMtkWlan` | 2.4.0 | 启用 | `4ef378b77adc3e0262d0e3ea1f9cbac9d144f6669d343a2db6f042cf1bd4b99f` |
+| `Kexts/AirportMtkWlan.kext/Contents/MacOS/AirportMtkWlan` | 2.4.3 | 启用 | `e5fc2ebf17fa3bd5e3c7e5183c59cdc5a8e77fff77c2955ef4de4e0655b1b758` |
+| `Kexts/AirportMtkBtPatcher.kext/Contents/MacOS/AirportMtkBtPatcher` | 2.4.3 | 启用 | `8cc55ebef276f5df9e9186f38f4e025722670d86e55a1284bdd6881d83170787` |
+| `Kexts/AirportMtkBtFw.kext/Contents/MacOS/AirportMtkBtFw` | 2.4.3 | 启用 | `86ab8a0113a420d5a9f03efb1cc7fb5a77b8db8cb682505157960bb36745547d` |
 | `Kexts/AppleALC.kext/Contents/MacOS/AppleALC` | 1.9.8 | 启用 | `690b96189491b9d6f64aa552da6684714d80ade4ad4ec9027251c3257a2d16e8` |
 | `Kexts/AppleMCEReporterDisabler.kext/Contents/Info.plist` | 1.2 | 启用 | `597ee9b2c34ef29bc6b9c2774c2e0c41e2a7847e6a99bdad595072c0961f4253` |
-| `Kexts/BlueToolFixup.kext/Contents/MacOS/BlueToolFixup` | 2.7.3 | 启用 | `e11fc0299c230e716fbbb9d2eb6df54c1494338a9201f903bab22c410ff57f0b` |
+| `Kexts/BlueToolFixup.kext/Contents/MacOS/BlueToolFixup` | 2.7.3 | 禁用 | `e11fc0299c230e716fbbb9d2eb6df54c1494338a9201f903bab22c410ff57f0b` |
 | `Kexts/BrightnessKeys.kext/Contents/MacOS/BrightnessKeys` | 1.0.3 | 启用 | `74c5cbc2dbeba0aec76f53582c350d7d2b42dc93f23a81884f288805c7add662` |
 | `Kexts/Code01FanProbeV2.kext/Contents/MacOS/Code01FanProbeV2` | 1.1.0 | 未列入 | `3b7150a9e30373f6d7c5e027538dac10d3f62d34cb290c7e7df76fe5d0e6576d` |
 | `Kexts/Code01SMCFans.kext/Contents/MacOS/Code01SMCFans` | 1.0.0 | 启用 | `81d763eeb3c6c56c66a8bb6b48941b09e5bdf0348fad7d90562a809300bbcf4f` |
@@ -23,7 +25,6 @@
 | `Kexts/SMCAMDProcessor.kext/Contents/MacOS/SMCAMDProcessor` | 3.34.0 | 启用 | `27a60b60f80f2e93bde7fdbde0e228ccba3812a6b34eaabc97fe5c62ef3c4dc0` |
 | `Kexts/SMCBatteryManager.kext/Contents/MacOS/SMCBatteryManager` | 1.3.9 | 启用 | `791d81018a5374ddc63b8d97ba976e03bab6d241fec08ec3487e4c4e74fc24e4` |
 | `Kexts/SimpleHDA.kext/Contents/MacOS/SimpleHDA` | 1.0.2 | 启用 | `78914c0dc1c8ad7143e35b2e9d329be35d30b24df32f69843096a8aa1eb92833` |
-| `Kexts/SimpleMtkBtFw.kext/Contents/MacOS/SimpleMtkBtFw` | 1.0.0 | 启用 | `8079337d3bd2ef9e2d886ca8987272a4823ddb9bfc80502e28f4d075d0fd660b` |
 | `Kexts/USBToolBox.kext/Contents/MacOS/USBToolBox` | 1.2.0 | 启用 | `c5c8dc205a079ee3f90b7875fb5ff622e4f15d32f29cf519123dab2822c422b7` |
 | `Kexts/UTBMap.kext/Contents/Info.plist` | 1.1 | 启用 | `e3a3876d5895d7cf5cd7a5e47e6801e82773c300ae2950d6b0bfc0ef4e1b04ba` |
 | `Kexts/VirtualSMC.kext/Contents/MacOS/VirtualSMC` | 1.3.9 | 启用 | `bf91e9542b86c20acaf210353a93742291c49328e2d14b03fa0fa4fc52b3b5ce` |
