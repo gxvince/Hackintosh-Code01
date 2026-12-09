@@ -24,7 +24,7 @@
 | `Kexts/RestrictEvents.kext/Contents/MacOS/RestrictEvents` | 1.1.6 | 启用 | `16979236f272c0500913882e5347e38d5bad1841ea619fe5a0311e9f768aea4e` |
 | `Kexts/SMCAMDProcessor.kext/Contents/MacOS/SMCAMDProcessor` | 3.34.0 | 启用 | `27a60b60f80f2e93bde7fdbde0e228ccba3812a6b34eaabc97fe5c62ef3c4dc0` |
 | `Kexts/SMCBatteryManager.kext/Contents/MacOS/SMCBatteryManager` | 1.3.9 | 启用 | `791d81018a5374ddc63b8d97ba976e03bab6d241fec08ec3487e4c4e74fc24e4` |
-| `Kexts/SimpleHDA.kext/Contents/MacOS/SimpleHDA` | 1.0.2 | 启用 | `78914c0dc1c8ad7143e35b2e9d329be35d30b24df32f69843096a8aa1eb92833` |
+| `Kexts/SimpleHDA.kext/Contents/MacOS/SimpleHDA` | 1.0.3 | 启用 | `0e1a5fe95f66e93d6dd6f6ca71d776c35746522f5106cd2b317efa6f9ac4030c` |
 | `Kexts/USBToolBox.kext/Contents/MacOS/USBToolBox` | 1.2.0 | 启用 | `c5c8dc205a079ee3f90b7875fb5ff622e4f15d32f29cf519123dab2822c422b7` |
 | `Kexts/UTBMap.kext/Contents/Info.plist` | 1.1 | 启用 | `e3a3876d5895d7cf5cd7a5e47e6801e82773c300ae2950d6b0bfc0ef4e1b04ba` |
 | `Kexts/VirtualSMC.kext/Contents/MacOS/VirtualSMC` | 1.3.9 | 启用 | `bf91e9542b86c20acaf210353a93742291c49328e2d14b03fa0fa4fc52b3b5ce` |

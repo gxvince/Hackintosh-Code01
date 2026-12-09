@@ -10,7 +10,7 @@
 | AppleMCEReporterDisabler.kext 1.2 | [上游](https://github.com/acidanthera/bugtracker/files/3703498/AppleMCEReporterDisabler.kext.zip) | Info.plist 与硬盘原件相同。仅含匹配配置，作者保留版权。 |
 | ECEnabler.kext 1.0.6 | [下载 ZIP](https://github.com/dortania/build-repo/releases/download/ECEnabler-29dcde7/ECEnabler-1.0.6-RELEASE.zip) | 包内主程序与硬盘原件相同。未找到明确的再分发许可。 |
 | RembrandtGfx.kext 0.1.0 | [上游](https://github.com/wzh4869/Radeon-680M-Hackintosh/blob/HEAD/docs/build.zh-CN.md) · [源码 ZIP](https://github.com/wzh4869/Radeon-680M-Hackintosh/archive/HEAD.zip) | 本机二进制的精确源码和分发条件未核实。链接是候选 23 的构建说明。需自备对应 Tahoe 系统文件和固件，本机版本没有已验证的同哈希下载。 |
-| SimpleHDA.kext 1.0.2 | [下载 ZIP](https://github.com/laobamac/SimpleHDA/releases/download/v1.0.2/SimpleHDA-Tahoe-v1.0.2-RELEASE.zip) | 包内主程序与硬盘原件相同。上游说明驱动封装了 Apple 专有组件。 |
+| SimpleHDA.kext 1.0.3 | [下载 ZIP](https://github.com/laobamac/SimpleHDA/releases/download/v1.0.3/SimpleHDA-Tahoe-v1.0.3-RELEASE.zip) | 包内主程序与硬盘原件相同。上游说明驱动封装了 Apple 专有组件。 |
 | USBToolBox.kext 1.2.0 | [下载 ZIP](https://github.com/USBToolBox/kext/releases/download/1.2.0/USBToolBox-1.2.0-RELEASE.zip) | 发行包主程序与硬盘原件相同。使用包内的 USBToolBox.kext，配合本仓库的 UTBMap.kext。未找到明确的再分发许可。 |
 
 ## 已随 EFI 提供

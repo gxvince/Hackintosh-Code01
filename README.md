@@ -2,12 +2,13 @@
 
 机械革命 Code01 Ver 2.0 的 OpenCore 配置，同步自内置硬盘的 EFI。机型为 `MacBookPro16,2`，硬件为 AMD Ryzen 7 6800H 和 AMD Radeon 680M，系统为 macOS Tahoe 26.7.2。
 
-## 当前硬盘配置（2026-12-08）
+## 当前硬盘配置（2026-12-09）
 
 - 系统为 macOS Tahoe 26.7.2（`25G332`）。OpenCore 1.0.9 使用 DEBUG 构建。日志输出已关闭，`Target=0`、`DisplayLevel=0`，AppleDebug、ApplePanic、SysReport 均关闭。DebugEnhancer 已禁用。
 - 菜单使用 OpenCanopy，主题为黑底白图标的 `Blackosx\PlainWhite`。`Timeout=0` 表示等待手动选择。常用入口为 macOS 和 Windows，维护工具列为辅助项，按空格可显示。旧安装器的隐藏标记保存在 macOS Preboot 卷，复制 EFI 不会带走这个标记。
 - `DisableIoMapper=true`。当前启动参数为 `-amfipassbeta -vi2c-force-polling -rmbnomode2 -rmbvcnprep -rmbcmdstaging -rmballoclow -rmbnousb4sleep -rmbnonvcopy -rmbsvgaveto alcid=37 bt_pcie_srs=1 bt-transport-override=0`。
 - 内置 EFI 已升级到 Arxusion 2.4.3。无线驱动使用 Tahoe 包，蓝牙驱动使用同版本的 AirportMtkBt 包。已移除 SimpleMtkBtFw 并禁用 BlueToolFixup。三个新驱动均已从硬盘读回校验，重启后还需验证实际加载和 AirDrop 收发。
+- 音频使用 SimpleHDA 1.0.3 RELEASE、AppleALC 1.9.8 和 `alcid=37`。驱动来自 laobamac 的 Tahoe 发布包。重启后的播放、录音和耳机切换待实测。
 - 本次核对了硬盘文件与配置。更新后的菜单、双系统冷启动和长期稳定性仍待实机复测。
 
 ## 此前实测
@@ -93,7 +94,7 @@
 | RestrictEvents | 1.1.6 | 启用 | 系统事件及 CPU 型号显示修正 | [项目源码](https://github.com/acidanthera/RestrictEvents) |
 | SMCAMDProcessor | 3.34.0 | 启用 | 向 SMC 提供 AMD CPU 传感器数据 | [项目源码](https://github.com/DrogaBox/SMCAMDProcessor-personal/tree/v3.34.0)，本机主程序与上一版不同，确切提交未确认 |
 | SMCBatteryManager | 1.3.9 | 启用 | 电池状态 | [项目源码](https://github.com/acidanthera/VirtualSMC)，与本地[下载包解压件](https://github.com/dortania/build-repo/releases/download/VirtualSMC-b5c62c2/VirtualSMC-1.3.9-RELEASE.zip)一致 |
-| SimpleHDA | 1.0.2 | 启用 | Tahoe HDA 音频组件 | [下载 ZIP](https://github.com/laobamac/SimpleHDA/releases/download/v1.0.2/SimpleHDA-Tahoe-v1.0.2-RELEASE.zip) |
+| SimpleHDA | 1.0.3 | 启用 | 在 Tahoe 恢复 AppleHDA，配合 AppleALC 使用 | [下载 ZIP](https://github.com/laobamac/SimpleHDA/releases/download/v1.0.3/SimpleHDA-Tahoe-v1.0.3-RELEASE.zip) |
 | USBToolBox | 1.2.0 | 启用 | USB 端口映射框架 | [下载 ZIP](https://github.com/USBToolBox/kext/releases/download/1.2.0/USBToolBox-1.2.0-RELEASE.zip)，与本地[下载包解压件](https://github.com/USBToolBox/kext/releases/download/1.2.0/USBToolBox-1.2.0-RELEASE.zip)一致 |
 | UTBMap | 1.1 | 启用 | 本机 USB 端口定义 | 本机 USB 端口映射 |
 | VirtualSMC | 1.3.9 | 启用 | SMC 模拟 | [项目源码](https://github.com/acidanthera/VirtualSMC)，与本地[下载包解压件](https://github.com/dortania/build-repo/releases/download/VirtualSMC-b5c62c2/VirtualSMC-1.3.9-RELEASE.zip)一致 |
